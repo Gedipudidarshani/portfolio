@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gedipudi Darshani — AI & Data Science Engineer</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-hover: #182234;
+      --border: #1f2937;
+      --border-accent: #3b82f6;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --purple: #a78bfa;
+      --rose: #fb7185;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background: radial-gradient(circle at 15% 0%, #0f172a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2.25rem 1.25rem 4rem;
+    }
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    /* Top Status Bar */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 2.25rem;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+      margin-right: 0.5rem;
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    /* Hero */
+    header { margin-bottom: 3rem; }
+    .eyebrow {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .hero-thesis {
+      font-size: 1.1rem;
+      color: #d1d5db;
+      margin-top: 1rem;
+      max-width: 820px;
+    }
+    .hero-thesis strong { color: #fff; font-weight: 600; }
+
+    /* Direct Contact Strip */
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      margin-top: 1.25rem;
+      padding: 0.85rem 1.1rem;
+      background: rgba(17, 24, 39, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+    }
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #e5e7eb;
+      text-decoration: none;
+    }
+    .contact-item:hover { color: var(--accent); }
+    .copy-pill {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .copy-pill:hover { background: rgba(56, 189, 248, 0.25); }
+
+    /* Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0;
+    }
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Action Links */
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.18s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .btn-primary {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+
+    /* Section Headings & Filters */
+    section { margin-bottom: 3.5rem; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Publications Grid */
+    .pub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.15rem;
+    }
+    .pub-card {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.95), rgba(24, 34, 52, 0.85));
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 10px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pub-card h3 { font-size: 1.08rem; color: #fff; margin: 0.5rem 0 0.45rem; }
+    .pub-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.85rem; }
+
+    /* Project Cards */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.15rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .badge-gold { background: rgba(245, 158, 11, 0.15); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-blue { background: rgba(56, 189, 248, 0.12); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-green { background: rgba(16, 185, 129, 0.12); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-purple { background: rgba(167, 139, 250, 0.14); color: var(--purple); border: 1px solid rgba(167, 139, 250, 0.35); }
+    .badge-rose { background: rgba(251, 113, 133, 0.12); color: var(--rose); border: 1px solid rgba(251, 113, 133, 0.35); }
+
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.45rem; color: #fff; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .proof-box {
+      background: rgba(9, 13, 22, 0.65);
+      border-left: 2px solid var(--accent);
+      padding: 0.55rem 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: #e5e7eb;
+      margin-bottom: 0.9rem;
+      border-radius: 0 4px 4px 0;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      background: #090d16;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .card-actions a, .inspect-btn {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.82rem;
+    }
+    .card-actions a:hover, .inspect-btn:hover { text-decoration: underline; }
+    .card-actions .live-link { color: var(--emerald); }
+
+    /* Engineering Principles */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .principle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem;
+    }
+    .principle-card h4 {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .principle-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Timeline */
+    .timeline { display: grid; gap: 1rem; }
+    .t-row {
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      align-items: baseline;
+    }
+    .t-date { font-family: var(--mono); font-size: 0.82rem; color: var(--accent); font-weight: 600; }
+    .t-body h4 { font-size: 0.98rem; color: #fff; }
+    .t-body p { font-size: 0.86rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* Modal */
+    dialog {
+      margin: auto;
+      max-width: 680px;
+      width: 92%;
+      background: #111827;
+      color: var(--text);
+      border: 1px solid var(--border-accent);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(3px); }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .close-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .modal-body h4 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 1rem 0 0.35rem;
+    }
+    .modal-body p, .modal-body li { font-size: 0.9rem; color: #d1d5db; }
+    .modal-body ul { padding-left: 1.2rem; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.75rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 640px) {
+      .t-row { grid-template-columns: 1fr; gap: 0.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="status-bar">
+      <span><span class="status-dot"></span>Chennai & Tirupati, India · B.Tech AI & Data Science '27</span>
+      <span>Incoming Intern @ Stellantis (EIA Dept) · Dec 2026</span>
+    </div>
+
+    <header>
+      <div class="eyebrow">GEDIPUDI DARSHANI // AI RESEARCH & SYSTEMS ENGINEERING PORTFOLIO</div>
+      <h1>Building AI systems anchored in physics, verifiable evidence, and resilient infrastructure.</h1>
+      <p class="hero-thesis">
+        Final-year AI & Data Science engineer at Saveetha Engineering College (<strong>9.17 CGPA · Dept. Rank 4</strong>). I bridge peer-reviewed deep learning research and production distributed systems—from <strong>clinical multimodal VLMs (Springer)</strong> and <strong>physics-guided SAR colorization (IEEE)</strong> to <strong>event-driven Kafka pipelines</strong> and <strong>adversarial AML agents</strong>.
+      </p>
+
+      <!-- Direct Recruiter Contact Block -->
+      <div class="contact-strip">
+        <a class="contact-item" href="tel:+917569201252">📞 +91 7569201252</a>
+        <button class="copy-pill" onclick="copyText('+91 7569201252', this)">Copy</button>
+        <span style="color: var(--border);">|</span>
+        <a class="contact-item" href="mailto:gedipudidarshani@gmail.com">✉️ gedipudidarshani@gmail.com</a>
+        <button class="copy-pill" onclick="copyText('gedipudidarshani@gmail.com', this)">Copy</button>
+        <span style="color: var(--border);">|</span>
+        <span class="contact-item">📍 Chennai / Bengaluru / Tirupati</span>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-val">2nd Place</div>
+          <div class="metric-label">IBM Z Datathon 2025 & IBM ISDL Presenter</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">Springer + IEEE</div>
+          <div class="metric-label">Research Manuscripts (Clinical VLM & SAR AI)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">Top 10</div>
+          <div class="metric-label">Diwali Hacks · RESQ 4.0 Live Voice Co-Pilot</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">9.17 / 10</div>
+          <div class="metric-label">CGPA · Rank 4 in AI & Data Science</div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Gedipudidarshani" target="_blank">GitHub (@Gedipudidarshani) ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/gedipudi-darshani-1024b9285" target="_blank">LinkedIn ↗</a>
+        <a class="btn" href="https://www.kaggle.com/gedipudidarshani" target="_blank">Kaggle ↗</a>
+        <a class="btn" href="resume.pdf" target="_blank">Resume (PDF) ↓</a>
+      </div>
+    </header>
+
+    <!-- Dedicated Publications & Research Section -->
+    <section>
+      <div class="section-head">
+        <h2>Publications & Peer-Reviewed Research</h2>
+      </div>
+      <div class="pub-grid">
+        <!-- Springer Publication: EndoScan-VLM -->
+        <article class="pub-card">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-purple">📄 Springer Publication Paper</span>
+              <span class="badge badge-blue">Multimodal Healthcare AI</span>
+            </div>
+            <h3>EndoScan-VLM: Multimodal Vision-Language Architecture for Clinical Endometriosis Screening</h3>
+            <p>Fuses Vision Transformer (ViT) pelvic imaging representations with BioClinicalBERT structured clinical symptom embeddings via cross-modal attention to improve early non-invasive diagnostic sensitivity.</p>
+            <div class="proof-box">92.5% Diagnostic Accuracy · 93.8% Sensitivity · 91.2% Specificity</div>
+            <div class="tags">
+              <span class="tag">Springer</span><span class="tag">Vision Transformer (ViT)</span><span class="tag">BioClinicalBERT</span><span class="tag">PyTorch</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="inspect-btn" onclick="openModal('endoscan')">Inspect Paper & Architecture</button>
+          </div>
+        </article>
+
+        <!-- IEEE Conference Paper: GeoColor-AI -->
+        <article class="pub-card">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-blue">📄 IEEE Conference Manuscript</span>
+              <span class="badge badge-green">ISRO SIH 1733</span>
+            </div>
+            <h3>GeoColor-AI: Physics-Guided SAR-to-Optical Colorization with Radiometry-Preserving Despeckling</h3>
+            <p>Two-stage homomorphic speckle-physics prior network paired with an ImageNet-pretrained ResNet-18 encoder and terrain FiLM conditioning, evaluated on a strict leakage-free scene-level split.</p>
+            <div class="proof-box">14.33 dB PSNR (+1.75 dB vs Pix2Pix, Wilcoxon p=0.013) · 600 Unseen Test Tiles</div>
+            <div class="tags">
+              <span class="tag">IEEEtran</span><span class="tag">Sentinel-1/2</span><span class="tag">Radar Physics</span><span class="tag">Streamlit</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/Gedipudidarshani/GeoColor-AI-SAR-Colorization" target="_blank">Repository & Paper ↗</a>
+            <button class="inspect-btn" onclick="openModal('geocolor')">Inspect Architecture</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Flagship Engineering Systems -->
+    <section>
+      <div class="section-head">
+        <h2>Flagship Engineering Systems</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All Systems (7)</button>
+          <button class="filter-btn" data-filter="distributed">Distributed & GovTech</button>
+          <button class="filter-btn" data-filter="agentic">Agentic & FinTech AI</button>
+          <button class="filter-btn" data-filter="vision">Vision & Edge AI</button>
+        </div>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+        <!-- 1. SyncKar (AI for Bharat Hackathon) -->
+        <article class="card" data-category="distributed">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-rose">🇮🇳 AI for Bharat Hackathon</span>
+            </div>
+            <h3>SyncKar: Event-Driven Enterprise Interoperability Layer</h3>
+            <p>Non-invasive bidirectional synchronization layer built for Karnataka's Single Window System, guaranteeing zero-data-loss state propagation across legacy department portals.</p>
+            <div class="proof-box">Apache Kafka + PostgreSQL Transactional Outbox + Redis Idempotency + BSA 2023 Hash-Chained Audit Ledger</div>
+            <div class="tags">
+              <span class="tag">Apache Kafka</span><span class="tag">PostgreSQL Outbox</span><span class="tag">Redis</span><span class="tag">FastAPI</span><span class="tag">BSA 2023</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/Gedipudidarshani/SyncKar-AI4BHARAT" target="_blank">Repository ↗</a>
+            <button class="inspect-btn" onclick="openModal('synckar')">Inspect Architecture</button>
+          </div>
+        </article>
+
+        <!-- 2. RESQ 4.0 -->
+        <article class="card" data-category="agentic">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-gold">🏆 Top 10 · Diwali Hacks</span>
+            </div>
+            <h3>RESQ 4.0: Emergency 112 Call-Taker Co-Pilot</h3>
+            <p>Multimodal human-in-the-loop AI dispatcher supporting real-time Tamil, English, and Tanglish voice intake via Gemini Live API, duplicate detection, and multi-agency Telegram routing.</p>
+            <div class="proof-box">100% routing & injury detection on 30 multilingual calls · 2.2s median latency</div>
+            <div class="tags">
+              <span class="tag">Gemini Live API</span><span class="tag">FastAPI</span><span class="tag">Lyzr</span><span class="tag">BAND.ai</span><span class="tag">SSE</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="live-link" href="https://resq-4-0.onrender.com" target="_blank">Live Simulation ↗</a>
+            <a href="https://youtu.be/ncQjenYsfic" target="_blank">Demo Video ↗</a>
+            <button class="inspect-btn" onclick="openModal('resq')">Inspect Architecture</button>
+          </div>
+        </article>
+
+        <!-- 3. RingTrace -->
+        <article class="card" data-category="agentic">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-purple">K! Hacks 4.0 · Agentic FinTech</span>
+            </div>
+            <h3>RingTrace: Adversarial AML Investigation</h3>
+            <p>Post-alert financial crime investigation engine pitting a Prosecutor Agent against a Defender Agent, governed by a 5-dimension deterministic evidence stress-tester (CERP) to eliminate LLM hallucinations.</p>
+            <div class="proof-box">100% rejection of fabricated citations & 100% chronology violation detection</div>
+            <div class="tags">
+              <span class="tag">Multi-Agent AI</span><span class="tag">FastAPI</span><span class="tag">Graph Analytics</span><span class="tag">Deterministic Guardrails</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/Gedipudidarshani/ring-trace" target="_blank">Repository ↗</a>
+            <button class="inspect-btn" onclick="openModal('ringtrace')">Inspect Architecture</button>
+          </div>
+        </article>
+
+        <!-- 4. VEXORA / FlowGuard -->
+        <article class="card" data-category="agentic">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-blue">IBM Z Datathon 2026 · LinuxONE</span>
+            </div>
+            <h3>VEXORA: Real-Time Fund-Flow AML Engine</h3>
+            <p>Temporal transaction graph and 186-feature Snap ML + XGBoost pipeline running on IBM LinuxONE (s390x / Telum accelerator) with TreeSHAP explanations and watsonx.governance sync.</p>
+            <div class="proof-box">86 ms p50 latency on LinuxONE · 0.749 PR-AUC · 200/200 watsonx Runtime parity</div>
+            <div class="tags">
+              <span class="tag">IBM LinuxONE</span><span class="tag">Snap ML</span><span class="tag">XGBoost</span><span class="tag">TreeSHAP</span><span class="tag">watsonx</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/Gedipudidarshani/Explainable-Fund-Flow-Tracing-for-Fraud-Detection" target="_blank">Repository ↗</a>
+            <button class="inspect-btn" onclick="openModal('vexora')">Inspect Architecture</button>
+          </div>
+        </article>
+
+        <!-- 5. Heart MRI Clinical Decision Support -->
+        <article class="card" data-category="vision">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-gold">🥈 2nd Place · IBM Z Datathon '25</span>
+            </div>
+            <h3>Explainable Cardiac MRI Triage Platform</h3>
+            <p>4-class cardiac pathology classifier (Normal, MI, DCM, HCM) pairing MobileNetV2 with Grad-CAM & Integrated Gradients heatmaps and HIPAA-aligned IBM Db2 / Object Storage audit trails.</p>
+            <div class="proof-box"><2s inference per scan · Presented live at IBM Systems Development Lab (ISDL), Bengaluru</div>
+            <div class="tags">
+              <span class="tag">TensorFlow</span><span class="tag">Grad-CAM</span><span class="tag">Flask</span><span class="tag">IBM Db2</span><span class="tag">IBM COS</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="live-link" href="https://youtu.be/JMZrROrt5qQ" target="_blank">Watch Demo ↗</a>
+            <a href="https://github.com/Gedipudidarshani/AI-Powered-Heart-MRI-Classification-for-Clinical-Decision-Support-1-" target="_blank">Repository ↗</a>
+            <button class="inspect-btn" onclick="openModal('heartmri')">Inspect Architecture</button>
+          </div>
+        </article>
+
+        <!-- 6. KisanNetra -->
+        <article class="card" data-category="vision">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-green">SIH 2026 · Qualcomm Edge AI</span>
+            </div>
+            <h3>KisanNetra: Offline Paddy Field Sentinel</h3>
+            <p>Solar-powered, zero-network Edge-AI sentinel fusing dual MobileNetV3-Small ONNX vision models with ESP32 soil/microclimate telemetry, Laplacian blur gating, and Wokwi digital-twin simulation.</p>
+            <div class="proof-box">94.98% pest accuracy & 87.70% disease accuracy · 5.8 MB FP32 ONNX models</div>
+            <div class="tags">
+              <span class="tag">ONNX Runtime</span><span class="tag">MobileNetV3</span><span class="tag">ESP32</span><span class="tag">Sensor Fusion</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="live-link" href="https://kisan-netra-xi.vercel.app" target="_blank">Evaluator Site ↗</a>
+            <button class="inspect-btn" onclick="openModal('kisannetra')">Inspect Architecture</button>
+          </div>
+        </article>
+
+        <!-- 7. Open-Source LLM Serving (kllm) -->
+        <article class="card" data-category="distributed">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-green">Open-Source Engineering · kllm</span>
+            </div>
+            <h3>Distributed LLM Serving & CLI Tooling (kllm)</h3>
+            <p>Contributed production CLI automation (<code>--json</code> model registry output), one-click Aider coding agent integration, cross-platform pytest portability fixes, and Telugu quick-start documentation.</p>
+            <div class="proof-box">Tesla T4 distributed GPU serving · 614 passing tests · Merged CLI & i18n PRs</div>
+            <div class="tags">
+              <span class="tag">Python CLI</span><span class="tag">Distributed LLMs</span><span class="tag">pytest</span><span class="tag">Open Source</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/Gedipudidarshani/kllm" target="_blank">Fork & PRs ↗</a>
+            <button class="inspect-btn" onclick="openModal('kllm')">Inspect Contributions</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Engineering Principles</h2>
+      </div>
+      <div class="principles">
+        <div class="principle-card">
+          <h4>01 // PHYSICS & DOMAIN PRIORS</h4>
+          <p>Black-box models fail out of distribution. Whether enforcing multiplicative speckle conservation (E[F]=1) in radar imagery or Laplacian blur rejection at the edge, domain constraints come before model scale.</p>
+        </div>
+        <div class="principle-card">
+          <h4>02 // DETERMINISTIC GUARDRAILS</h4>
+          <p>Generative AI in high-stakes workflows (emergency 112 dispatch, AML compliance, clinical triage) must never act autonomously. Every system pairs LLM reasoning with deterministic validators and human sign-off.</p>
+        </div>
+        <div class="principle-card">
+          <h4>03 // PROOF OVER HYPE</h4>
+          <p>Scene-level leakage-free splits, planted-defect stress tests, paired Wilcoxon significance tests, and reproducible scripts—every benchmark is audited and verifiable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Experience & Recognition</h2>
+      </div>
+      <div class="timeline">
+        <div class="t-row">
+          <div class="t-date">DEC 2026</div>
+          <div class="t-body">
+            <h4>Incoming Engineering Intern — Stellantis (EIA Department, Chennai)</h4>
+            <p>6-month on-site engineering internship in Enterprise Information & Analytics.</p>
+          </div>
+        </div>
+        <div class="t-row">
+          <div class="t-date">DEC 2026</div>
+          <div class="t-body">
+            <h4>Top 10 Finalist — Diwali Hacks (Voice: Listen & Act)</h4>
+            <p>Built and deployed RESQ 4.0, a live multilingual 112 emergency call-taker co-pilot.</p>
+          </div>
+        </div>
+        <div class="t-row">
+          <div class="t-date">APR 2026</div>
+          <div class="t-body">
+            <h4>Invited Architecture Presenter — IBM Systems Development Lab (ISDL), Bengaluru</h4>
+            <p>Presented Team BIG IRON's explainable cardiac MRI pipeline to IBM engineering leads.</p>
+          </div>
+        </div>
+        <div class="t-row">
+          <div class="t-date">2025 – 2026</div>
+          <div class="t-body">
+            <h4>2nd Place Winner — IBM Z Datathon 2025 & GPU/Cloud Certifications</h4>
+            <p>National runner-up (Chennai In-Person Track). Completed Johns Hopkins CUDA Specialization (Coursera) & NPTEL Data Analytics with Python.</p>
+          </div>
+        </div>
+        <div class="t-row">
+          <div class="t-date">JUN–JUL 2024</div>
+          <div class="t-body">
+            <h4>Front-End Developer Intern — Connect Infosystems, Chennai</h4>
+            <p>Developed, debugged, and cross-browser validated modular web interfaces using HTML, CSS, and Java components.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p style="margin-bottom: 0.5rem;">
+        <strong>Gedipudi Darshani</strong> · <a href="tel:+917569201252">+91 7569201252</a> · <a href="mailto:gedipudidarshani@gmail.com">gedipudidarshani@gmail.com</a>
+      </p>
+      <p>B.Tech Artificial Intelligence & Data Science, Saveetha Engineering College (CGPA 9.17 · Rank 4) · Chennai & Tirupati, India</p>
+    </footer>
+  </div>
+
+  <!-- Architecture Modal -->
+  <dialog id="archModal">
+    <div class="modal-header">
+      <div>
+        <div class="eyebrow" id="mTag">SYSTEM ARCHITECTURE</div>
+        <h3 id="mTitle" style="font-size:1.25rem;">Project Title</h3>
+      </div>
+      <button class="close-btn" onclick="document.getElementById('archModal').close()">✕ Close</button>
+    </div>
+    <div class="modal-body" id="mContent"></div>
+  </dialog>
+
+  <script>
+    // Copy Contact Info
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text);
+      const orig = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    }
+
+    // Domain Filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('#projectGrid .card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Architecture Deep-Dive Data
+    const details = {
+      endoscan: {
+        tag: "SPRINGER PUBLICATION PAPER // MULTIMODAL CLINICAL AI",
+        title: "EndoScan-VLM: Vision-Language Endometriosis Screening",
+        html: `
+          <h4>Publication & Architecture</h4>
+          <p>Authored for Springer publication, EndoScan-VLM addresses non-invasive screening challenges by fusing Vision Transformer (ViT) pelvic imaging representations with BioClinicalBERT structured clinical symptom embeddings.</p>
+          <h4>Clinical Evaluation Metrics</h4>
+          <ul>
+            <li><strong>Diagnostic Accuracy:</strong> 92.5% across multimodal validation cohorts.</li>
+            <li><strong>Sensitivity & Specificity:</strong> 93.8% sensitivity (minimizing missed pathology) and 91.2% specificity.</li>
+          </ul>`
+      },
+      geocolor: {
+        tag: "ISRO SIH 1733 // IEEE CONFERENCE MANUSCRIPT",
+        title: "GeoColor-AI: Physics-Guided SAR-to-Optical Colorization",
+        html: `
+          <h4>Core Engineering Innovation</h4>
+          <p>Decouples speckle noise removal from color translation using a two-stage pipeline: a homomorphic residual CNN trained with multiplicative speckle priors (radiometric mean preservation + log-domain total variation) followed by an ImageNet-pretrained ResNet-18 encoder with terrain FiLM conditioning.</p>
+          <h4>Verified Benchmarks (600 Unseen Test Tiles, 8 Scenes)</h4>
+          <ul>
+            <li><strong>Fidelity:</strong> 14.33 dB PSNR / 0.248 SSIM — outperforming Pix2Pix (12.58 dB) by +1.75 dB (Wilcoxon p = 0.013) without GAN hallucination artifacts.</li>
+            <li><strong>Scientific Rigor:</strong> Enforced strict scene-level splits (zero spatial overlap) and audited MC-dropout uncertainty (Spearman ρ = 0.005).</li>
+          </ul>`
+      },
+      synckar: {
+        tag: "AI FOR BHARAT HACKATHON // GOVTECH DISTRIBUTED SYSTEMS",
+        title: "SyncKar: Bidirectional Enterprise Interoperability Layer",
+        html: `
+          <h4>Distributed Architecture</h4>
+          <p>Engineered as a non-invasive interoperability layer for Karnataka's Single Window System so departmental portals synchronize state changes without rewriting legacy monoliths.</p>
+          <h4>Reliability & Compliance Guarantees</h4>
+          <ul>
+            <li><strong>Transactional Outbox + Kafka:</strong> Atomic database writes paired with Apache Kafka event streaming prevent dual-write inconsistencies.</li>
+            <li><strong>Idempotency & Auditability:</strong> Redis deduplication keys prevent replay side effects, while BSA 2023-compliant SHA-256 hash-chained audit logs ensure tamper-evident regulatory traceability.</li>
+          </ul>`
+      },
+      resq: {
+        tag: "DIWALI HACKS TOP 10 // LIVE SYSTEM",
+        title: "RESQ 4.0: Multimodal 112 Emergency Call-Taker Co-Pilot",
+        html: `
+          <h4>System Pipeline</h4>
+          <p>FastAPI + WebSocket/SSE backend orchestrating Gemini Live API two-way voice streaming, Pydantic structured field extraction, 15-minute geospatial duplicate call clustering, and human-in-the-loop map verification before Telegram dispatch and Lyzr crew handover briefs.</p>
+          <h4>Evaluation & Safety Guardrails</h4>
+          <ul>
+            <li><strong>Multilingual Accuracy:</strong> 30/30 (100%) emergency classification, department routing, and injury detection across Tamil, English, and Tanglish synthetic calls.</li>
+            <li><strong>Resilience:</strong> Instant SQLite turn persistence for dropped calls and a 3-tier fallback chain (Gemini Live → fallback model → deterministic keyword rules).</li>
+          </ul>`
+      },
+      ringtrace: {
+        tag: "K! HACKS 4.0 // TEAM TWILIGHT",
+        title: "RingTrace: Adversarial AML Case Stress-Testing",
+        html: `
+          <h4>Multi-Agent Architecture</h4>
+          <p>Separates immutable transaction graph facts from AI hypotheses. A Prosecutor Agent builds suspicious typology paths while a Defender Agent tests legitimate business explanations, evaluated by a 5-dimension Case Evidence Robustness Profile (CERP).</p>
+          <h4>Planted-Defect Benchmark</h4>
+          <ul>
+            <li><strong>100% Rejection of Fabricated IDs:</strong> Deterministic claim validator blocks any LLM narrative referencing non-existent transactions or impossible timestamps.</li>
+            <li><strong>Pivotal-Evidence Sensitivity:</strong> Automatically flags fragile cases that collapse if a single record is removed.</li>
+          </ul>`
+      },
+      vexora: {
+        tag: "IBM Z DATATHON 2026 // IBM LINUXONE",
+        title: "VEXORA (FlowGuard): Enterprise AML Graph Engine",
+        html: `
+          <h4>Enterprise Architecture</h4>
+          <p>Ingests streaming transfers over a SQLite WAL event bus into a causal temporal graph, computing 186 behavioral and IBM Snap ML Graph Feature Preprocessor features scored by XGBoost on IBM LinuxONE (s390x Telum zDNN).</p>
+          <h4>Measured Performance</h4>
+          <ul>
+            <li><strong>Throughput & Latency:</strong> p50 86 ms, p95 124 ms per transfer under load (~0.5 GB memory footprint).</li>
+            <li><strong>Cloud Governance:</strong> 200/200 identical alert decisions synced with IBM watsonx.ai Runtime, watsonx.governance, and SHA-256 verified Cloud Object Storage archives.</li>
+          </ul>`
+      },
+      heartmri: {
+        tag: "2ND PLACE // IBM Z DATATHON 2025",
+        title: "Explainable Cardiac MRI Clinical Decision Support",
+        html: `
+          <h4>Architecture & Clinical XAI</h4>
+          <p>Classifies cardiac MRI scans into Normal, Myocardial Infarction, DCM, and HCM in under 2 seconds using MobileNetV2, generating Grad-CAM and Integrated Gradients saliency overlays for cardiologist review.</p>
+          <h4>Enterprise Integration</h4>
+          <ul>
+            <li>Backed by Flask REST APIs, IBM Db2 longitudinal patient audit tables, and IBM Cloud Object Storage.</li>
+            <li>Invited to present architecture at IBM Systems Development Lab (ISDL), Bengaluru.</li>
+          </ul>`
+      },
+      kisannetra: {
+        tag: "SMART INDIA HACKATHON 2026 // QUALCOMM",
+        title: "KisanNetra: Offline Edge-AI Paddy Field Sentinel",
+        html: `
+          <h4>Edge Hardware & ML Stack</h4>
+          <p>Designed for zero-connectivity Thanjavur paddy fields: dual 5.8 MB FP32 ONNX MobileNetV3-Small models (5-class disease + 3-class pest) fused with ESP32 MicroPython soil/microclimate telemetry.</p>
+          <h4>Reliability Engineering</h4>
+          <ul>
+            <li><strong>94.98% Pest Accuracy / 87.70% Disease Accuracy</strong> on deduplicated Paddy Doctor datasets (51 automated integration checks).</li>
+            <li>Includes variance-of-Laplacian blur rejection and explicit UNKNOWN reporting when sensors fault.</li>
+          </ul>`
+      },
+      kllm: {
+        tag: "OPEN-SOURCE CONTRIBUTIONS // KLLM",
+        title: "Distributed LLM Serving & CLI Tooling (kllm)",
+        html: `
+          <h4>Engineering Contributions</h4>
+          <ul>
+            <li><strong>CLI Automation:</strong> Implemented <code>feat(cli): add --json flag to kllm models</code> in <code>gateway/cli.py</code> for structured machine-readable model registry exports.</li>
+            <li><strong>Developer Experience & Localization:</strong> Added one-click Aider connection support, portable cross-platform Python test checks, and full Telugu documentation (<code>docs/i18n/README.te.md</code>).</li>
+          </ul>`
+      }
+    };
+
+    function openModal(key) {
+      const item = details[key];
+      document.getElementById('mTag').textContent = item.tag;
+      document.getElementById('mTitle').textContent = item.title;
+      document.getElementById('mContent').innerHTML = item.html;
+      document.getElementById('archModal').showModal();
+    }
+  </script>
+</body>
+</html>
