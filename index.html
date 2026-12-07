@@ -6,33 +6,34 @@
   <title>Gedipudi Darshani — Software & AI/ML Engineer</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #faf9f6;
       --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
-      --border: #e2e8f0;
-      --border-hover: #93c5fd;
-      --text: #0f172a;
-      --text-secondary: #334155;
-      --muted: #64748b;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
+      --surface-subtle: #f3f1ec;
+      --border: #e5e2dc;
+      --border-hover: #6ee7b7;
+      --text: #1c1917;
+      --text-secondary: #44403c;
+      --muted: #78716c;
+      --accent: #047857;       /* Deep Forest Emerald */
+      --accent-hover: #065f46;
+      --accent-soft: #ecfdf5;
       --emerald: #059669;
-      --emerald-soft: #ecfdf5;
+      --emerald-soft: #d1fae5;
       --amber: #b45309;
-      --amber-soft: #fffbeb;
+      --amber-soft: #fef3c7;
       --purple: #6d28d9;
-      --purple-soft: #f5f3ff;
+      --purple-soft: #ede9fe;
       --rose: #be123c;
-      --rose-soft: #fff1f2;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --rose-soft: #ffe4e6;
+      --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.05), 0 1px 2px rgba(28, 25, 23, 0.03);
+      --shadow-md: 0 10px 25px -5px rgba(28, 25, 23, 0.07), 0 4px 10px -2px rgba(28, 25, 23, 0.04);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--sans);
-      background: linear-gradient(180deg, #eff6ff 0%, var(--bg) 280px);
+      background: linear-gradient(180deg, #ecfdf5 0%, var(--bg) 280px);
       color: var(--text);
       line-height: 1.6;
       padding: 2rem 1.25rem 4rem;
@@ -80,7 +81,7 @@
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
-      border: 2px solid #bfdbfe;
+      border: 2px solid #a7f3d0;
       background: var(--accent-soft);
       display: flex;
       align-items: center;
@@ -102,7 +103,7 @@
       font-family: var(--mono);
       color: var(--accent);
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.04em;
       margin-bottom: 0.35rem;
     }
@@ -147,7 +148,7 @@
     .contact-item:hover { color: var(--accent); }
     .copy-pill {
       background: var(--accent-soft);
-      border: 1px solid #bfdbfe;
+      border: 1px solid #a7f3d0;
       color: var(--accent);
       font-family: var(--mono);
       font-size: 0.72rem;
@@ -156,12 +157,12 @@
       border-radius: 4px;
       cursor: pointer;
     }
-    .copy-pill:hover { background: #dbeafe; }
+    .copy-pill:hover { background: var(--emerald-soft); }
 
     /* Metrics Strip */
     .metrics-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 0.85rem;
       margin: 1.5rem 0;
     }
@@ -174,7 +175,7 @@
     }
     .metric-val {
       font-family: var(--mono);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -207,7 +208,7 @@
       border-color: var(--accent);
       color: #ffffff;
     }
-    .btn-primary:hover { background: #1d4ed8; color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); color: #ffffff; }
 
     /* Section Headings & Filters */
     section { margin-bottom: 3.5rem; }
@@ -254,7 +255,7 @@
     }
     .pub-card {
       background: var(--surface);
-      border: 1px solid #ddd6fe;
+      border: 1px solid #a7f3d0;
       box-shadow: var(--shadow-sm);
       border-radius: 10px;
       padding: 1.35rem;
@@ -305,8 +306,7 @@
       font-weight: 600;
     }
     .badge-gold { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
-    .badge-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid #bfdbfe; }
-    .badge-green { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #a7f3d0; }
+    .badge-green { background: var(--emerald-soft); color: var(--accent); border: 1px solid #a7f3d0; }
     .badge-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid #ddd6fe; }
     .badge-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid #fecdd3; }
 
@@ -351,7 +351,7 @@
       font-size: 0.83rem;
     }
     .card-actions a:hover, .inspect-btn:hover { text-decoration: underline; }
-    .card-actions .live-link { color: var(--emerald); }
+    .card-actions .live-link { color: var(--amber); }
 
     /* Engineering Principles */
     .principles {
@@ -401,9 +401,9 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1.75rem;
-      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 25px 50px -12px rgba(28, 25, 23, 0.25);
     }
-    dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(2px); }
+    dialog::backdrop { background: rgba(28, 25, 23, 0.45); backdrop-filter: blur(2px); }
     .modal-header {
       display: flex;
       justify-content: space-between;
@@ -454,7 +454,6 @@
 
     <header>
       <div class="hero-top">
-        <!-- Optional profile photo: upload profile.jpg in the same folder, or keep automatic GD monogram fallback -->
         <div class="avatar-wrap">
           <img src="profile.jpg" alt="Gedipudi Darshani" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
           <span class="avatar-fallback" style="display:none;">GD</span>
@@ -482,8 +481,8 @@
 
       <div class="metrics-strip">
         <div class="metric-box">
-          <div class="metric-val">2nd Place</div>
-          <div class="metric-label">IBM Z Datathon 2025 & IBM ISDL Presenter</div>
+          <div class="metric-val">2× IBM Z Winner</div>
+          <div class="metric-label">3rd APAC '26 ($500) & 2nd National '25</div>
         </div>
         <div class="metric-box">
           <div class="metric-val">Springer + IEEE</div>
@@ -517,7 +516,7 @@
           <div>
             <div class="card-top">
               <span class="badge badge-purple">📄 Springer Publication Paper</span>
-              <span class="badge badge-blue">Multimodal Healthcare AI</span>
+              <span class="badge badge-green">Multimodal Healthcare AI</span>
             </div>
             <h3>EndoScan-VLM: Multimodal Vision-Language Architecture for Clinical Endometriosis Screening</h3>
             <p>Fuses Vision Transformer (ViT) pelvic imaging representations with BioClinicalBERT structured clinical symptom embeddings via cross-modal attention to improve early non-invasive diagnostic sensitivity.</p>
@@ -534,8 +533,8 @@
         <article class="pub-card">
           <div>
             <div class="card-top">
-              <span class="badge badge-blue">📄 IEEE Conference Manuscript</span>
-              <span class="badge badge-green">ISRO SIH 1733</span>
+              <span class="badge badge-green">📄 IEEE Conference Manuscript</span>
+              <span class="badge badge-gold">ISRO SIH 1733</span>
             </div>
             <h3>GeoColor-AI: Physics-Guided SAR-to-Optical Colorization with Radiometry-Preserving Despeckling</h3>
             <p>Two-stage homomorphic speckle-physics prior network paired with an ImageNet-pretrained ResNet-18 encoder and terrain FiLM conditioning, evaluated on a strict leakage-free scene-level split.</p>
@@ -565,7 +564,26 @@
       </div>
 
       <div class="project-grid" id="projectGrid">
-        <!-- 1. SyncKar -->
+        <!-- 1. VEXORA / FlowGuard -->
+        <article class="card" data-category="agentic">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-gold">🥉 3rd Place APAC · IBM Z Datathon '26</span>
+            </div>
+            <h3>VEXORA (FlowGuard): Real-Time Fund-Flow AML Engine</h3>
+            <p>Temporal transaction graph and 186-feature Snap ML + XGBoost pipeline running on IBM LinuxONE (s390x / Telum accelerator) with TreeSHAP explanations and watsonx.governance sync.</p>
+            <div class="proof-box">86 ms p50 latency on LinuxONE · 0.749 PR-AUC · 200/200 watsonx Runtime parity</div>
+            <div class="tags">
+              <span class="tag">IBM LinuxONE</span><span class="tag">Snap ML</span><span class="tag">XGBoost</span><span class="tag">TreeSHAP</span><span class="tag">watsonx</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/Gedipudidarshani/Explainable-Fund-Flow-Tracing-for-Fraud-Detection" target="_blank">Repository ↗</a>
+            <button class="inspect-btn" onclick="openModal('vexora')">Inspect Architecture</button>
+          </div>
+        </article>
+
+        <!-- 2. SyncKar -->
         <article class="card" data-category="distributed">
           <div>
             <div class="card-top">
@@ -584,7 +602,7 @@
           </div>
         </article>
 
-        <!-- 2. RESQ 4.0 -->
+        <!-- 3. RESQ 4.0 -->
         <article class="card" data-category="agentic">
           <div>
             <div class="card-top">
@@ -604,7 +622,7 @@
           </div>
         </article>
 
-        <!-- 3. RingTrace -->
+        <!-- 4. RingTrace -->
         <article class="card" data-category="agentic">
           <div>
             <div class="card-top">
@@ -620,25 +638,6 @@
           <div class="card-actions">
             <a href="https://github.com/Gedipudidarshani/ring-trace" target="_blank">Repository ↗</a>
             <button class="inspect-btn" onclick="openModal('ringtrace')">Inspect Architecture</button>
-          </div>
-        </article>
-
-        <!-- 4. VEXORA / FlowGuard -->
-        <article class="card" data-category="agentic">
-          <div>
-            <div class="card-top">
-              <span class="badge badge-blue">IBM Z Datathon 2026 · LinuxONE</span>
-            </div>
-            <h3>VEXORA: Real-Time Fund-Flow AML Engine</h3>
-            <p>Temporal transaction graph and 186-feature Snap ML + XGBoost pipeline running on IBM LinuxONE (s390x / Telum accelerator) with TreeSHAP explanations and watsonx.governance sync.</p>
-            <div class="proof-box">86 ms p50 latency on LinuxONE · 0.749 PR-AUC · 200/200 watsonx Runtime parity</div>
-            <div class="tags">
-              <span class="tag">IBM LinuxONE</span><span class="tag">Snap ML</span><span class="tag">XGBoost</span><span class="tag">TreeSHAP</span><span class="tag">watsonx</span>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a href="https://github.com/Gedipudidarshani/Explainable-Fund-Flow-Tracing-for-Fraud-Detection" target="_blank">Repository ↗</a>
-            <button class="inspect-btn" onclick="openModal('vexora')">Inspect Architecture</button>
           </div>
         </article>
 
@@ -739,6 +738,13 @@
           <div class="t-body">
             <h4>Top 10 Finalist — Diwali Hacks (Voice: Listen & Act)</h4>
             <p>Built and deployed RESQ 4.0, a live multilingual 112 emergency call-taker co-pilot.</p>
+          </div>
+        </div>
+        <div class="t-row">
+          <div class="t-date">NOV 2026</div>
+          <div class="t-body">
+            <h4>3rd Place (APAC Region) & 2nd Place (Campus Track) — IBM Z Datathon 2026</h4>
+            <p>Awarded $500 APAC prize for AI Innovation with Team BIG IRON 2.0 for building VEXORA (FlowGuard), a real-time AML graph engine on IBM LinuxONE.</p>
           </div>
         </div>
         <div class="t-row">
@@ -866,11 +872,11 @@
           </ul>`
       },
       vexora: {
-        tag: "IBM Z DATATHON 2026 // IBM LINUXONE",
+        tag: "3RD PLACE APAC // IBM Z DATATHON 2026",
         title: "VEXORA (FlowGuard): Enterprise AML Graph Engine",
         html: `
-          <h4>Enterprise Architecture</h4>
-          <p>Ingests streaming transfers over a SQLite WAL event bus into a causal temporal graph, computing 186 behavioral and IBM Snap ML Graph Feature Preprocessor features scored by XGBoost on IBM LinuxONE (s390x Telum zDNN).</p>
+          <h4>Enterprise Architecture & Recognition</h4>
+          <p>Awarded 3rd Place in the APAC Region ($500 prize) and 2nd Place (Campus Track) with Team BIG IRON 2.0. Ingests streaming transfers over a SQLite WAL event bus into a causal temporal graph, computing 186 behavioral and IBM Snap ML Graph Feature Preprocessor features scored by XGBoost on IBM LinuxONE (s390x Telum zDNN).</p>
           <h4>Measured Performance</h4>
           <ul>
             <li><strong>Throughput & Latency:</strong> p50 86 ms, p95 124 ms per transfer under load (~0.5 GB memory footprint).</li>
