@@ -743,7 +743,7 @@
         <article class="pub-card">
           <div>
             <div class="card-top">
-              <span class="badge badge-purple">📄 Springer Publication Paper</span>
+              <span class="badge badge-purple">📄 Springer Proceedings · CML 2026</span>
               <span class="badge badge-green">Multimodal Healthcare AI</span>
             </div>
             <h3>EndoScan-VLM: Multimodal Vision-Language Architecture for Clinical Endometriosis Screening</h3>
@@ -753,12 +753,13 @@
               <span class="node">Cross-Modal Fusion</span>
             </div>
             <p>Fuses Vision Transformer pelvic imaging representations with BioClinicalBERT structured symptom embeddings via cross-modal attention to improve early non-invasive diagnostic sensitivity.</p>
-            <div class="proof-box">92.5% Diagnostic Accuracy · 93.8% Sensitivity · 91.2% Specificity</div>
+            <div class="proof-box">Reported in paper: 92.5% accuracy · 93.8% sensitivity · 91.2% specificity<br>Research prototype · not yet validated on labelled patient data · not a medical device</div>
             <div class="tags">
-              <span class="tag">Springer</span><span class="tag">Vision Transformer (ViT)</span><span class="tag">BioClinicalBERT</span><span class="tag">PyTorch</span>
+              <span class="tag">Springer</span><span class="tag">Vision Transformer (ViT)</span><span class="tag">BioClinicalBERT</span><span class="tag">PyTorch</span><span class="tag">FastAPI</span><span class="tag">Grad-CAM</span>
             </div>
           </div>
           <div class="card-actions">
+            <a href="https://github.com/Gedipudidarshani/EndoScan-VLM" target="_blank">Repository ↗</a>
             <button class="inspect-btn" onclick="openModal('endoscan')">Inspect Paper & Architecture</button>
           </div>
         </article>
@@ -877,6 +878,7 @@
           </div>
           <div class="card-actions">
             <a class="live-link" href="https://resq-4-0.onrender.com" target="_blank">Live Simulation ↗</a>
+            <a href="https://github.com/Gedipudidarshani/RESQ-4.0" target="_blank">Repository ↗</a>
             <a href="https://youtu.be/ncQjenYsfic" target="_blank">Demo Video ↗</a>
             <button class="inspect-btn" onclick="openModal('resq')">Inspect Architecture</button>
           </div>
@@ -951,6 +953,7 @@
           </div>
           <div class="card-actions">
             <a class="live-link" href="https://kisan-netra-xi.vercel.app" target="_blank">Evaluator Site ↗</a>
+            <a href="https://github.com/Gedipudidarshani/KisanNetra" target="_blank">Repository ↗</a>
             <button class="inspect-btn" onclick="openModal('kisannetra')">Inspect Architecture</button>
           </div>
         </article>
@@ -998,6 +1001,7 @@
             <span class="tool-pill">Java</span>
             <span class="tool-pill">SQL</span>
             <span class="tool-pill">C / CUDA</span>
+            <span class="tool-pill">Bash</span>
             <span class="tool-pill">HTML5 / CSS3</span>
             <span class="tool-pill">JavaScript</span>
           </div>
@@ -1033,6 +1037,9 @@
             <span class="tool-pill">AWS</span>
             <span class="tool-pill">Docker & Git</span>
             <span class="tool-pill">Selenium & Jira</span>
+            <span class="tool-pill">ServiceNow</span>
+            <span class="tool-pill">Google BigQuery</span>
+            <span class="tool-pill">pytest</span>
           </div>
         </div>
       </div>
@@ -1094,7 +1101,7 @@
           <div class="t-date">2025 – 2026</div>
           <div class="t-body">
             <h4>2nd Place Winner — IBM Z Datathon 2025 & Technical Certifications</h4>
-            <p>National runner-up (Chennai In-Person Track). Earned Johns Hopkins CUDA Specialization (Coursera), NPTEL Data Analytics with Python, Infosys Springboard Java Foundation, and IBM Z Concepts Badge.</p>
+            <p>National runner-up (Chennai In-Person Track). Earned Johns Hopkins CUDA Specialization (Coursera), NPTEL Data Analytics with Python, Infosys Springboard Java Foundation, IBM Z Xplore Concepts, IBM Cloud Essentials V3, ServiceNow Micro-Certification, IBM SQL &amp; Relational Databases 101, and Microsoft/LinkedIn Career Essentials in Cybersecurity.</p>
           </div>
         </div>
         <div class="t-row">
@@ -1171,12 +1178,15 @@
         title: "EndoScan-VLM: Vision-Language Endometriosis Screening",
         html: `
           <h4>Publication & Architecture</h4>
-          <p>Authored for Springer publication, EndoScan-VLM addresses non-invasive screening challenges by fusing Vision Transformer (ViT) pelvic imaging representations with BioClinicalBERT structured clinical symptom embeddings.</p>
-          <h4>Clinical Evaluation Metrics</h4>
+          <p>Co-authored paper published in Springer proceedings (CML 2026). EndoScan-VLM explores non-invasive screening by fusing pelvic imaging representations with clinical symptom text embeddings. The paper's design uses a Vision Transformer (ViT) image encoder with BioClinicalBERT symptom embeddings.</p>
+          <h4>Open-Source Prototype (<a href="https://github.com/Gedipudidarshani/EndoScan-VLM" target="_blank">GitHub</a>)</h4>
           <ul>
-            <li><strong>Diagnostic Accuracy:</strong> 92.5% across multimodal validation cohorts.</li>
-            <li><strong>Sensitivity & Specificity:</strong> 93.8% sensitivity (minimizing missed pathology) and 91.2% specificity.</li>
-          </ul>`
+            <li><strong>Pipeline:</strong> DICOM-to-PNG conversion, leakage-safe patient-level splits, ResNet-34 + DistilBERT cross-attention fusion, Grad-CAM overlays.</li>
+            <li><strong>Serving:</strong> FastAPI service with input screening and upload limits, Streamlit UI, Docker Compose and CI. Returns no prediction without a trained checkpoint.</li>
+            <li><strong>Processed:</strong> 7,074 pelvic MRI slices (5 patients), inference with Grad-CAM in under 1 s on a laptop CPU.</li>
+          </ul>
+          <h4>Reported Metrics &amp; Caveat</h4>
+          <p>The paper reports 92.5% accuracy, 93.8% sensitivity and 91.2% specificity. These have not been reproduced on labelled patient data, so the project is a research prototype and not a medical device.</p>`
       },
       geocolor: {
         tag: "ISRO SIH 1733 // IEEE CONFERENCE MANUSCRIPT",
